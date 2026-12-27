@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- Prototype fix 2026-12-26: save validation, backup recovery, import/export, and startup guards. -->
+<!-- NOCTIS v5.24 — Seven Lumières Modular PWA Edition -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@600;700;900&family=Exo+2:wght@500;600;700&family=Orbitron:wght@500;700;900&family=Oxanium:wght@500;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="./js/01-core.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Noctis v5.24 — Seven Lumières</title>
+
+<script>document.documentElement.classList.add('gate')</script>
+
+<link rel="stylesheet" href="./css/01-base.css">
+<link rel="stylesheet" href="./css/02-systems.css">
+<link rel="stylesheet" href="./css/03-events.css">
+<link rel="stylesheet" href="./css/04-overrides.css">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#08070c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Noctis">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../pwa-192x192.png">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="./css/05-battle-ui.css">
+<link rel="stylesheet" href="./css/06-overhaul-v520.css">
+<link rel="stylesheet" href="./css/07-save-slots.css">
+</head>
+<body>
+
+<div id="tapScr"><div class="tt">KETUK DI MANA SAJA UNTUK MELANJUTKAN</div></div>
+<canvas id="bg"></canvas>
+<div class="grid-floor"></div>
+<div class="vignette"></div>
+
+<div id="intro">
+  <div class="win">
+    <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+    
+    <p id="introTxt"></p>
+    <button class="btn" id="introBtn" style="opacity:0">TERIMA</button>
+    <div class="muted" style="font-size:12px;margin-top:12px">Gunakan headphone untuk pengalaman terbaik</div>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="logo">NOCTIS</div>
+    <div class="cur">
+      <div class="chip"><i class="g"></i><span id="cGold">0</span></div>
+      <div class="chip"><i class="m"></i><span id="cGem">0</span></div>
+      <button class="iconbtn on" id="bgmBtn">BGM</button>
+      <button class="iconbtn on" id="sfxBtn">SFX</button>
+    </div>
+  </header>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div class="foot">[ PLAYER: <span id="fName">KANG DO-YUN</span> ]</div>
+
+<div id="notifs"></div>
+<div id="modal"><div class="win"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><div class="wt"><span id="mT">ORACLE</span></div><p id="mP"></p><div class="row"><button class="btn red" id="mNo">BATAL</button><button class="btn" id="mYes">YA</button></div></div></div>
+<div id="lvup"><div><h1>LEVEL UP!</h1><p id="lvTxt"></p></div></div>
+<div class="arise-fx" id="arise"><canvas id="ariseCv" style="display:none"></canvas><h1 style="position:relative;z-index:2">BANGKIT</h1></div>
+
+<div id="gov">
+  <canvas id="gcv"></canvas>
+  <div class="gstage" id="gstage">
+    <div class="gportal" id="gportal"><div class="runes" id="runes"></div><div class="pr a"></div><div class="pr b"></div><div class="pr c"></div><div class="pr d"></div></div>
+  </div>
+  <div class="gtext" id="gtext"></div>
+  <div class="gcards" id="gcards"></div>
+  <button class="btn sm gskip" id="gskip">LEWATI</button>
+  <div class="gfoot" id="gfoot"><button class="btn" id="gopen">BUKA SEMUA</button><button class="btn" id="gagain">PANGGIL LAGI</button><button class="btn red" id="gclose">TUTUP</button></div>
+  <div id="gflash"></div>
+</div>
+
+<script src="./js/02-engine-data.js"></script>
+
+<script src="./js/03-battle-base.js"></script>
+
+<script src="./js/04-systems-ui.js"></script>
+
+<!-- [PONDASI] TES_RESET dev block dihapus; gunakan NOCTIS.safeResetSave() bila perlu reset -->
+
+<!-- [PONDASI] Migrasi save v1.8 sudah digabung ke NOCTIS.migrateSave() di atas -->
+
+<!-- =====================================================================
+     AREA PATCH v5.1+ (TEMPEL PATCH BARU DI BAWAH SINI)
+     Gunakan NOCTIS.registry / NOCTIS.hooks / NOCTIS.scheduler
+     supaya tidak menumpuk monkey-patch baru di fungsi lama.
+     ===================================================================== -->
+
+<script src="./js/05-story-tujuh-nyala.js"></script>
+
+
+<script src="./js/06-mc-remodel.js"></script>
+<script src="./js/07-overhaul-combat.js"></script>
+
+<!-- NOCTIS REMODEL v1 -->
+
+<!-- NOCTIS COMBAT v2 -->
+
+<script src="./js/08-phase-wave-status.js"></script>
+<script src="./js/09-save-slots.js"></script>
+</body></html>
