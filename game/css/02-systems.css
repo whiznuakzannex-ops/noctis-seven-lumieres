@@ -1,0 +1,69 @@
+
+/* === id="css-2-systems" === */
+/* === [CSS 2/4] SPLASH, RANK, DEBUG & CINEMATICS === */
+#tapScr{position:fixed;inset:0;z-index:9999;background-color:#03020a;background:#03020a url(../../assets/noctis-splash.jpg) center/contain no-repeat;display:flex;align-items:flex-end;justify-content:center;transition:opacity .45s;touch-action:manipulation}
+#tapScr:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(2,0,8,.8) 100%)}
+#tapScr.out{opacity:0;pointer-events:none}
+#tapScr .tt{position:relative;margin-bottom:5vh;font:800 12.5px Rajdhani,sans-serif;letter-spacing:.3em;color:#e6d9ff;text-shadow:0 0 12px #a855ff;animation:tapBlink 1.6s ease-in-out infinite;text-align:center;padding:0 20px}
+#tapScr{animation:tapPulse 5s ease-in-out infinite alternate}
+@keyframes tapBlink{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes tapPulse{from{background-size:min(100vw,100vh)}to{background-size:min(108vw,108vh)}}
+
+.rk-SS{color:#ff5ec8;text-shadow:0 0 8px #ff5ec8}.rk-SS\+{color:#ff9d3d;text-shadow:0 0 10px #ff9d3d}
+.rk-SSS{color:#fff;text-shadow:0 0 6px #ff1e3c,0 0 14px #ff1e3c;animation:sssP 1s infinite alternate}@keyframes sssP{to{text-shadow:0 0 12px #ffcc33,0 0 26px #ff1e3c}}
+.gcard.rSS .f,.gcard.rSS\+ .f,.gcard.rSSS .f{position:relative}
+.gcard.rSS.flip .f{animation:ssb 1.8s;box-shadow:0 0 30px #ff5ec8}.gcard.rSS\+.flip .f{animation:ssb2 2s;box-shadow:0 0 36px #ff9d3d}.gcard.rSSS.flip .f{animation:ssb3 2.4s infinite alternate;box-shadow:0 0 50px #ff1e3c}
+@keyframes ssb{0%{box-shadow:0 0 0 #ff5ec8}20%{box-shadow:0 0 120px 40px #ff5ec8}100%{box-shadow:0 0 30px #ff5ec8}}
+@keyframes ssb2{0%{box-shadow:0 0 0 #ff9d3d}20%{box-shadow:0 0 140px 50px #ff9d3d}100%{box-shadow:0 0 36px #ff9d3d}}
+@keyframes ssb3{0%{box-shadow:0 0 30px #ff1e3c,0 0 80px #ffcc33}100%{box-shadow:0 0 80px 14px #ff1e3c,0 0 140px 30px #ffcc33}}
+.gcard.rSS .f::before,.gcard.rSS\+ .f::before,.gcard.rSSS .f::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);background-size:250% 100%;animation:holo 1.3s infinite;pointer-events:none}
+.gbanner.lim{background:radial-gradient(circle at 50% 40%,#3a0a4a,#0a0212 75%);border-color:#c05cff;box-shadow:0 0 30px #c05cff55,inset 0 0 40px #ff1e3c22;margin-bottom:6px}
+.gbanner.lim .ttl{color:#ffd6ff;text-shadow:0 0 12px #c05cff}.gbanner.lim .ring{border-color:#ff5ec8!important}.gbanner.lim .core{background:radial-gradient(circle,#fff,#ff5ec8 40%,#1a0020)!important;box-shadow:0 0 50px #ff1e3c}
+.limRates{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:11px;text-align:center;margin:8px 0}.limRates div{border:1px solid #c05cff55;padding:4px 0}
+.limHd{font:900 11px Orbitron;letter-spacing:.3em;color:#ff5ec8;margin:4px 0 6px;text-align:center}
+@media(max-width:900px){#pv.sheet{position:fixed!important;left:0;right:0;bottom:0;top:auto;max-height:80vh;overflow:auto;z-index:9100;background:#050b16;border-top:2px solid var(--rc,#3fb6ff);box-shadow:0 -14px 50px #000c;padding:14px;animation:rise .25s both}
+#pvX{position:sticky;top:0;float:right;z-index:3;background:#300;color:#fff;border:1px solid #f55;padding:2px 10px;font:900 13px Orbitron}}
+#cdTxt{color:#ffcc33}
+
+
+#myth{position:fixed;inset:0;z-index:9800;background:#000;overflow:hidden;color:#fff;font-family:Orbitron,sans-serif;transition:opacity .6s;--c:#ff5ec8;--c2:#7a1a8a}
+#myth.out{opacity:0}#myth canvas.pc{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#myth .rays{position:absolute;left:50%;top:44%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(from 0deg,var(--c) 0 2deg,transparent 2deg 10deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 42%);mask-image:radial-gradient(circle,#000 0,transparent 42%);opacity:0;animation:mySpin 26s linear infinite;transition:opacity 1.2s}
+#myth.s2 .rays{opacity:.55}@keyframes mySpin{to{transform:rotate(360deg)}}
+#myth .vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,transparent 25%,#000 85%);z-index:3;pointer-events:none}
+#myth .cr{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 48%,#fff 49%,transparent 50%),linear-gradient(75deg,transparent 30%,var(--c) 30.4%,transparent 31%),linear-gradient(120deg,transparent 62%,#fff 62.3%,transparent 63%)}
+#myth.s1 .cr{opacity:1;animation:myCr .3s steps(3) 3}@keyframes myCr{50%{filter:invert(1)}}
+#myth .ring{position:absolute;left:50%;top:44%;border:3px solid var(--c);border-radius:50%;transform:translate(-50%,-50%) scale(0);opacity:0;box-shadow:0 0 40px var(--c),inset 0 0 40px var(--c);z-index:2}
+#myth .ring.go{animation:myRing 1.6s ease-out forwards}@keyframes myRing{0%{width:40px;height:40px;opacity:1;transform:translate(-50%,-50%) scale(1)}100%{width:130vmax;height:130vmax;opacity:0;transform:translate(-50%,-50%) scale(1)}}
+#myth .sub{position:absolute;left:0;right:0;top:12%;text-align:center;z-index:6;font:700 11px Orbitron;letter-spacing:.35em;color:var(--c);text-shadow:0 0 10px var(--c);opacity:0;animation:blink .5s infinite}
+#myth.s2 .sub{opacity:1}
+#myth .mw{position:absolute;left:0;right:0;top:34%;z-index:6;display:flex;justify-content:center;font:900 clamp(30px,10.5vw,76px) Orbitron;letter-spacing:.06em;text-shadow:0 0 18px var(--c),0 0 60px var(--c)}
+#myth .mw span{display:inline-block;opacity:0;transform:scale(5) translateY(-30px);filter:blur(12px)}
+#myth .mw span.on{opacity:1;transform:none;filter:none;transition:all .16s cubic-bezier(.2,1.6,.4,1)}
+#myth .mw.gl{animation:myGl .35s steps(2) infinite}
+@keyframes myGl{0%{text-shadow:-6px 0 #00e5ff,6px 0 #ff1e3c,0 0 40px var(--c);transform:translateX(-3px)}50%{text-shadow:6px 0 #00e5ff,-6px 0 #ff1e3c,0 0 40px var(--c);transform:translateX(3px) skewX(6deg)}100%{transform:none}}
+#myth .fl{position:absolute;inset:0;background:#fff;opacity:0;z-index:9;pointer-events:none}#myth .fl.go{animation:myFl 1.4s forwards}@keyframes myFl{0%{opacity:1}100%{opacity:0}}
+#myth .st{position:absolute;left:5%;right:5%;bottom:9%;z-index:7;border:1px solid var(--c);background:rgba(0,0,0,.78);padding:14px 16px;box-shadow:0 0 30px var(--c),inset 0 0 24px #0008;opacity:0;transform:translateY(20px);transition:all .5s}
+#myth .st.on{opacity:1;transform:none}#myth .st small{display:block;font:700 10px Orbitron;letter-spacing:.35em;color:var(--c);margin-bottom:8px}#myth .st p{font:600 15px/1.65 Rajdhani,sans-serif;min-height:3.4em;color:#f1e8ff}#myth .st em{display:block;text-align:right;font:700 9px Orbitron;letter-spacing:.3em;color:#889;animation:blink 1.2s infinite}
+#myth .it{position:absolute;left:0;right:0;top:12%;z-index:8;text-align:center;opacity:0;transform:scale(.4);transition:all .7s cubic-bezier(.2,1.5,.4,1)}#myth .it.on{opacity:1;transform:none}
+#myth .it .ic{width:min(52vw,230px);height:min(52vw,230px);margin:0 auto 10px;filter:drop-shadow(0 0 28px var(--c));animation:myFloat 3s ease-in-out infinite}#myth .it .ic svg,#myth .it .ic canvas{width:100%;height:100%}
+@keyframes myFloat{50%{transform:translateY(-10px)}}
+#myth .it .stars i{font-style:normal;color:var(--c);font-size:20px;margin:0 2px;opacity:.15;transition:.2s}#myth .it .stars i.on{opacity:1;text-shadow:0 0 12px var(--c)}
+#myth .it b{display:block;font:900 clamp(18px,5.6vw,28px) Orbitron;margin:8px 12px 4px;text-shadow:0 0 20px var(--c)}
+#myth .it small{display:block;font:700 11px Orbitron;letter-spacing:.25em;color:var(--c)}#myth .it .ef{margin:12px auto 0;max-width:86%;font:600 14px/1.5 Rajdhani;color:#ffe8f4;border-top:1px solid var(--c);padding-top:10px}
+#myth .it em{display:block;margin-top:18px;font:700 10px Orbitron;letter-spacing:.3em;color:#889;animation:blink 1.2s infinite}
+.fx3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.fx3 div{border:1px solid var(--c);background:#00000066;text-align:center;padding:6px 2px;font:700 9px Orbitron;color:#ffd6f4;position:relative;overflow:hidden;--c:#c05cff;height:92px}
+.fx3 div:nth-child(1){--c:#ff1e3c}.fx3 div:nth-child(2){--c:#ff9d3d}.fx3 div:nth-child(3){--c:#ff5ec8}
+.fx3 div::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,var(--c),transparent 30%);animation:mySpin 4s linear infinite;opacity:.35}.fx3 div>*{position:relative}
+.fx3 .ic{height:52px;display:grid;place-items:center;filter:drop-shadow(0 0 8px var(--c))}.fx3 .ic svg,.fx3 .ic canvas{width:50px;height:50px}
+.gbanner.lim{height:auto;min-height:130px;overflow:hidden;position:relative;animation:limPulse 3s ease-in-out infinite;background:radial-gradient(circle at 50% 0,#4a0a5a,#0a0212 70%),repeating-linear-gradient(115deg,#ff1e3c10 0 6px,transparent 6px 14px)}
+@keyframes limPulse{50%{box-shadow:0 0 50px #ff5ec888,inset 0 0 50px #ff1e3c33}}
+.gbanner.lim::after{content:"EDISI TERBATAS";position:absolute;right:-30px;top:12px;transform:rotate(35deg);background:linear-gradient(90deg,#ff1e3c,#ffcc33);color:#000;font:900 9px Orbitron;padding:2px 34px;letter-spacing:.2em}
+
+#myth .lbT,#myth .lbB{position:absolute;left:0;right:0;height:0;background:#000;z-index:5;transition:height 1.2s}#myth .lbT{top:0}#myth .lbB{bottom:0}
+#myth.m-ss .mw{font-weight:700;letter-spacing:.3em;text-shadow:0 0 30px #ff5ec8,0 0 70px #ffb0e8}#myth.m-ss .mw span{transition:all 1.4s ease;transform:scale(1.5);filter:blur(14px)}#myth.m-ss .mw span.on{transform:none;filter:none}
+#myth.m-sp .mw{font-size:clamp(26px,9vw,66px)}#myth.m-sp .mw.slam{animation:mySlam .5s cubic-bezier(.1,1.6,.3,1) both}@keyframes mySlam{0%{transform:scale(9);opacity:0;filter:blur(20px)}60%{opacity:1}100%{transform:none;filter:none;opacity:1}}
+#myth.m-sss .mw{font-size:clamp(28px,10vw,72px);background:linear-gradient(#fff,#ffcc33 40%,#ff1e3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px #ff1e3c)}
+#myth .term{position:absolute;left:6%;right:6%;top:16%;z-index:7;font:600 13px/1.9 'Courier New',monospace;color:#7dff9a;text-shadow:0 0 8px #3f9}#myth .term div.er{color:#ff4d6a;text-shadow:0 0 10px #f03;font-weight:900}
+#myth.tear{animation:myTear .12s steps(2) infinite}@keyframes myTear{0%{clip-path:inset(0 0 0 0);filter:hue-rotate(0)}25%{clip-path:inset(12% 0 60% 0);transform:translateX(14px)}50%{clip-path:inset(40% 0 30% 0);transform:translateX(-18px);filter:hue-rotate(90deg) saturate(3)}75%{clip-path:inset(70% 0 5% 0);transform:translateX(10px)}100%{clip-path:inset(0);transform:none}}
+#myth .nm{position:absolute;left:0;right:0;bottom:30%;text-align:center;z-index:6;font:700 12px Orbitron;letter-spacing:.4em;color:var(--c);opacity:0;transition:opacity 1s}#myth .nm.on{opacity:1}

@@ -1,0 +1,796 @@
+
+/* === id="noctis-overhaul-css" === */
+/* =========================================================================
+   NOCTIS — OVERHAUL V6: ASSASSIN-MAGE SPEED, LIGHTNING & CINEMATIC ENGINE
+   File terpisah untuk styling: Skill Cut-Scenes (8 unik), Casting Sigil,
+   Evolusi, Bangkit/Arise, Naik Rank, Domain, Ultimate & Boss Intro.
+   ========================================================================= */
+
+/* Suppress legacy plain #btCut banner when our full overhaul cutscene is running */
+body:has(#nxSkCine, #nxUltCine, #nxDomCine, #nxBossCine, #nxSquadCine) #btCut {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Weapon-matched enemy hit-flash & dual-wield finisher micro-toast */
+.nx-hit-flash {
+  animation: nxHitFlash 0.14s ease-out !important;
+}
+@keyframes nxHitFlash {
+  0% { filter: brightness(2.35) drop-shadow(0 0 22px var(--nxfc, #7ef0ff)) contrast(1.2); }
+  100% { filter: none; }
+}
+#nxPairBanner {
+  position: fixed;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  z-index: 9690;
+  pointer-events: none;
+  text-align: center;
+  font-family: Orbitron, Rajdhani, sans-serif;
+  animation: nxPairPop 0.72s cubic-bezier(0.16, 1.4, 0.3, 1) forwards;
+}
+#nxPairBanner small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.38em;
+  color: var(--p2, #ffd24a);
+  text-shadow: 0 0 10px var(--p1, #7ef0ff);
+}
+#nxPairBanner b {
+  display: block;
+  font-size: clamp(16px, 4.4vw, 28px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #fff;
+  text-shadow: 0 0 16px var(--p1, #7ef0ff), 0 0 32px var(--p2, #ffd24a), 2px 2px 0 #000;
+}
+@keyframes nxPairPop {
+  0% { opacity: 0; transform: translateX(-50%) scale(1.55) skewX(-8deg); }
+  22% { opacity: 1; transform: translateX(-50%) scale(0.98) skewX(-2deg); }
+  75% { opacity: 1; transform: translateX(-50%) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.96); }
+}
+
+/* ---------- 1. UNIQUE SKILL CUT-SCENE OVERLAY (#nxSkCine) ---------- */
+#nxSkCine {
+  position: fixed;
+  inset: 0;
+  z-index: 9740;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+  font-family: Orbitron, Rajdhani, sans-serif;
+  animation: nxFadeIn 0.12s ease-out forwards;
+}
+#nxSkCine.out {
+  animation: nxFadeOut 0.18s ease-in forwards;
+}
+#nxSkCine canvas.nx-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#nxSkCine .nx-band {
+  position: absolute;
+  left: -8vw;
+  right: -8vw;
+  top: 50%;
+  --nx-skew: -6deg;
+  height: clamp(118px, 23vh, 210px);
+  transform: translateY(-50%) skewY(var(--nx-skew)) scaleY(1);
+  background: linear-gradient(90deg, rgba(4, 3, 12, 0.94), color-mix(in srgb, var(--c1) 28%, #05030e) 42%, color-mix(in srgb, var(--c2) 22%, #05030e) 68%, rgba(4, 3, 12, 0.94));
+  border-top: 2px solid var(--c1);
+  border-bottom: 2px solid var(--c2);
+  box-shadow: 0 0 38px color-mix(in srgb, var(--c1) 65%, transparent), inset 0 0 32px color-mix(in srgb, var(--c2) 45%, transparent);
+  animation: nxBandIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  overflow: hidden;
+}
+#nxSkCine .nx-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 18px);
+  opacity: 0.45;
+  animation: nxScanX 0.35s linear infinite;
+}
+#nxSkCine .nx-txt {
+  position: absolute;
+  left: 6vw;
+  right: 6vw;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 4;
+}
+#nxSkCine .nx-tag {
+  font-size: clamp(9px, 2.2vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0.46em;
+  color: var(--c2);
+  text-shadow: 0 0 12px var(--c1);
+  margin-bottom: 4px;
+  opacity: 0;
+  animation: nxPopSlide 0.18s 0.04s ease-out forwards;
+}
+#nxSkCine .nx-title {
+  font-size: clamp(24px, 7.2vw, 62px);
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  line-height: 1.02;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 0 22px var(--c1), 0 0 50px var(--c2), 4px 4px 0 rgba(0, 0, 0, 0.92);
+  opacity: 0;
+  transform: scale(1.85) translateX(-16px);
+  animation: nxSlashTitle 0.22s 0.05s cubic-bezier(0.18, 1.35, 0.32, 1) forwards;
+}
+#nxSkCine .nx-sub {
+  margin-top: 6px;
+  font-family: Rajdhani, sans-serif;
+  font-size: clamp(11px, 2.8vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: rgba(240, 246, 255, 0.9);
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px #000;
+  opacity: 0;
+  animation: nxPopSlide 0.2s 0.1s ease-out forwards;
+}
+#nxSkCine .nx-rig-wrap {
+  position: absolute;
+  right: 4vw;
+  bottom: 0;
+  height: min(68vh, 460px);
+  width: min(56vw, 380px);
+  z-index: 3;
+  opacity: 0;
+  filter: drop-shadow(-8px 0 22px var(--c1)) contrast(1.15);
+  animation: nxCharDash 0.22s 0.02s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+#nxSkCine .nx-rig-wrap canvas { width: 100%; height: 100%; display: block; }
+
+/* Per-skill distinct layout variations */
+#nxSkCine.sk-fear .nx-band {
+  --nx-skew: 0deg;
+  height: clamp(150px, 32vh, 270px);
+  background: radial-gradient(ellipse at center, rgba(160, 0, 24, 0.72), rgba(6, 0, 6, 0.97) 68%);
+}
+#nxSkCine.sk-qsil .nx-band {
+  --nx-skew: -11deg;
+  height: clamp(92px, 16vh, 146px);
+  background: linear-gradient(90deg, rgba(6, 14, 24, 0.96), rgba(220, 248, 255, 0.24) 50%, rgba(6, 14, 24, 0.96));
+}
+#nxSkCine.sk-qsil .nx-title {
+  letter-spacing: 0.2em;
+  color: #f4fdff;
+}
+#nxSkCine.sk-xchg .nx-band {
+  --nx-skew: 6deg;
+  background: linear-gradient(120deg, rgba(8, 2, 22, 0.95), rgba(102, 42, 204, 0.45) 50%, rgba(8, 2, 22, 0.95));
+}
+#nxSkCine.sk-dom .nx-band {
+  --nx-skew: 0deg;
+  height: clamp(136px, 26vh, 220px);
+  background: radial-gradient(circle, rgba(138, 92, 255, 0.36), rgba(6, 3, 18, 0.9) 75%);
+}
+#nxSkCine.sk-dfear .nx-band {
+  --nx-skew: -3deg;
+  height: clamp(160px, 34vh, 280px);
+  background: linear-gradient(180deg, rgba(8, 1, 6, 0.96), rgba(110, 12, 24, 0.56) 50%, rgba(8, 1, 6, 0.96));
+}
+#nxSkCine.sk-ruler .nx-band {
+  --nx-skew: 0deg;
+  background: radial-gradient(ellipse at center, rgba(120, 62, 255, 0.42), rgba(5, 2, 16, 0.95) 70%);
+}
+#nxSkCine.sk-rush .nx-band {
+  --nx-skew: -8deg;
+}
+#nxSkCine.sk-mut .nx-band {
+  --nx-skew: 4deg;
+}
+#nxSkCine.tier-2 .nx-band {
+  box-shadow: 0 0 60px var(--c1), 0 0 110px var(--c2), inset 0 0 42px rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- 2. OVERHAULED EVOLUTION CINEMATIC (#nxEvoCine) ---------- */
+#nxEvoCine {
+  position: fixed;
+  inset: 0;
+  z-index: 9710;
+  background: radial-gradient(circle at 50% 48%, #0e0624, #010105 72%);
+  overflow: hidden;
+  font-family: Orbitron, Rajdhani, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: nxFadeIn 0.2s ease-out forwards;
+}
+#nxEvoCine.out { animation: nxFadeOut 0.28s ease-in forwards; }
+#nxEvoCine canvas.nxe-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#nxEvoCine .nxe-rig {
+  position: relative;
+  width: min(74vw, 340px);
+  height: min(52vh, 420px);
+  z-index: 3;
+  transition: transform 0.25s cubic-bezier(0.2, 1.5, 0.4, 1), filter 0.25s;
+}
+#nxEvoCine .nxe-rig.charge {
+  filter: brightness(1.4) drop-shadow(0 0 28px var(--ec));
+  animation: nxJitter 0.08s infinite;
+}
+#nxEvoCine .nxe-rig.burst {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 36px var(--ec)) drop-shadow(0 0 12px #fff);
+}
+#nxEvoCine .nxe-top {
+  position: absolute;
+  top: max(6vh, env(safe-area-inset-top, 12px) + 22px);
+  left: 4vw; right: 4vw;
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+}
+#nxEvoCine .nxe-top small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.44em;
+  color: var(--ec);
+  text-shadow: 0 0 12px var(--ec);
+}
+#nxEvoCine .nxe-top b {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(22px, 6.8vw, 48px);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 22px var(--ec), 0 0 54px var(--ec), 3px 3px 0 #000;
+  opacity: 0;
+  transform: scale(1.7);
+}
+#nxEvoCine.reveal .nxe-top b {
+  animation: nxSlashTitle 0.34s cubic-bezier(0.18, 1.4, 0.32, 1) forwards;
+}
+#nxEvoCine .nxe-info {
+  position: absolute;
+  bottom: max(12vh, 88px);
+  left: 5vw; right: 5vw;
+  text-align: center;
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.35s, transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+  pointer-events: none;
+}
+#nxEvoCine.reveal .nxe-info { opacity: 1; transform: translateY(0); }
+#nxEvoCine .nxe-info h2 {
+  margin: 0;
+  font-size: clamp(18px, 5.2vw, 30px);
+  font-weight: 900;
+  color: var(--ec);
+  text-shadow: 0 0 18px var(--ec), 0 2px 8px #000;
+}
+#nxEvoCine .nxe-info p {
+  margin: 4px 0 0;
+  font-family: Rajdhani, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #d8e8ff;
+  text-transform: uppercase;
+}
+#nxEvoCine .nxe-btn {
+  position: absolute;
+  bottom: max(4.5vh, env(safe-area-inset-bottom, 12px) + 18px);
+  z-index: 6;
+  padding: 11px 34px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ec);
+  background: linear-gradient(135deg, rgba(16, 10, 34, 0.92), color-mix(in srgb, var(--ec) 30%, #090616));
+  color: #fff;
+  font-family: Orbitron, sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--ec) 50%, transparent);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.15s;
+}
+#nxEvoCine.ready .nxe-btn { opacity: 1; pointer-events: auto; }
+#nxEvoCine .nxe-btn:active { transform: scale(0.95); }
+
+/* ---------- 3. OVERHAULED BANGKIT / ARISE CINEMATIC (#nxAriseCine) ---------- */
+#nxAriseCine {
+  position: fixed;
+  inset: 0;
+  z-index: 9720;
+  background: radial-gradient(ellipse at 50% 68%, rgba(82, 26, 180, calc(0.24 + var(--p, 0) * 0.56)), #010006 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  font-family: Orbitron, Rajdhani, sans-serif;
+  touch-action: none;
+  user-select: none;
+  animation: nxFadeIn 0.22s ease-out forwards;
+}
+#nxAriseCine.out { animation: nxFadeOut 0.3s ease-in forwards; }
+#nxAriseCine canvas.nxa-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#nxAriseCine .nxa-hd {
+  position: relative;
+  z-index: 4;
+  margin-top: max(5vh, env(safe-area-inset-top, 10px) + 26px);
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.36em;
+  color: #a8c7ff;
+}
+#nxAriseCine .nxa-hd b {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(18px, 5vw, 28px);
+  color: #fff;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 18px #9d5bff;
+}
+#nxAriseCine .nxa-rig {
+  position: relative;
+  z-index: 3;
+  width: min(72vw, 310px);
+  height: min(46vh, 360px);
+  margin-top: 6px;
+}
+#nxAriseCine .nxa-rig canvas {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) drop-shadow(0 0 calc(6px + var(--p, 0) * 26px) #9d5bff);
+  transition: filter 0.45s, opacity 0.6s, transform 0.6s;
+}
+#nxAriseCine.ok .nxa-rig canvas {
+  filter: brightness(1.05) drop-shadow(0 0 32px #9d5bff) drop-shadow(0 0 12px #5cd6ff);
+}
+#nxAriseCine.fail .nxa-rig canvas {
+  filter: brightness(0) blur(8px);
+  opacity: 0;
+  transform: translateY(34px) scaleY(0.5);
+}
+#nxAriseCine .nxa-word {
+  position: absolute;
+  top: 40%;
+  left: 0; right: 0;
+  text-align: center;
+  z-index: 6;
+  font-weight: 900;
+  font-size: clamp(34px, 12vw, 94px);
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-shadow: 0 0 26px #b46bff, 0 0 68px #6d28d9, 0 0 120px #38bdf8;
+  pointer-events: none;
+  opacity: 0;
+}
+#nxAriseCine .nxa-word.on {
+  opacity: 1;
+  animation: nxSlashTitle 0.28s cubic-bezier(0.16, 1.4, 0.3, 1) forwards;
+}
+#nxAriseCine .nxa-res {
+  position: absolute;
+  bottom: max(18vh, 146px);
+  left: 5vw; right: 5vw;
+  text-align: center;
+  z-index: 6;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.32s, transform 0.32s;
+  pointer-events: none;
+}
+#nxAriseCine .nxa-res.on { opacity: 1; transform: none; }
+#nxAriseCine .nxa-res b { display: block; font-size: clamp(16px, 4.6vw, 24px); letter-spacing: 0.16em; }
+#nxAriseCine.ok .nxa-res b { color: #7ef0ff; text-shadow: 0 0 18px #9d5bff; }
+#nxAriseCine.fail .nxa-res b { color: #ff5b7d; text-shadow: 0 0 18px #ff1e3c; }
+#nxAriseCine .nxa-res small { display: block; margin-top: 4px; font-family: Rajdhani, sans-serif; font-size: 14px; font-weight: 700; color: #dbeafe; letter-spacing: 0.08em; }
+#nxAriseCine .nxa-hold {
+  position: absolute;
+  bottom: max(5vh, env(safe-area-inset-bottom, 10px) + 28px);
+  left: 50%;
+  transform: translateX(-50%) scale(calc(1 + var(--p, 0) * 0.1));
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  border: none;
+  z-index: 7;
+  background: radial-gradient(circle, rgba(157, 91, 255, 0.48), rgba(14, 4, 34, 0.94) 70%);
+  color: #fff;
+  font-family: Orbitron, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 calc(20px + var(--p, 0) * 56px) #9d5bff, 0 0 18px rgba(56, 189, 248, 0.4);
+  cursor: pointer;
+  touch-action: none;
+  transition: opacity 0.25s;
+}
+#nxAriseCine .nxa-hold.gone { opacity: 0; pointer-events: none; }
+#nxAriseCine .nxa-hold svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+#nxAriseCine .nxa-hold .bg { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 5; }
+#nxAriseCine .nxa-hold .pg { fill: none; stroke: #7ef0ff; stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 8px #9d5bff); }
+#nxAriseCine .nxa-hold b { font-size: 16px; letter-spacing: 0.14em; position: relative; }
+#nxAriseCine .nxa-hold small { font-size: 9px; letter-spacing: 0.28em; color: #c4b5fd; position: relative; margin-top: 2px; }
+
+/* ---------- 4. OVERHAULED RANK-UP CINEMATIC (#nxRankCine) ---------- */
+#nxRankCine {
+  position: fixed;
+  inset: 0;
+  z-index: 9730;
+  background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--rc) 24%, #09061a), #010105 74%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: Orbitron, Rajdhani, sans-serif;
+  animation: nxFadeIn 0.2s ease-out forwards;
+}
+#nxRankCine.out { animation: nxFadeOut 0.3s ease-in forwards; }
+#nxRankCine canvas.nxr-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#nxRankCine .nxr-core {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+}
+#nxRankCine .nxr-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.44em;
+  color: rgba(224, 236, 255, 0.82);
+  margin-bottom: 10px;
+}
+#nxRankCine .nxr-ltr {
+  font-size: clamp(92px, 32vw, 240px);
+  font-weight: 900;
+  line-height: 0.94;
+  color: #fff;
+  text-shadow: 0 0 28px var(--rc), 0 0 76px var(--rc), 0 0 130px var(--rc2), 6px 6px 0 rgba(0,0,0,0.85);
+  animation: nxRankPop 0.36s cubic-bezier(0.16, 1.5, 0.3, 1) forwards;
+}
+#nxRankCine .nxr-sub {
+  margin-top: 10px;
+  font-size: clamp(13px, 3.6vw, 20px);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--rc);
+  text-shadow: 0 0 14px var(--rc);
+}
+#nxRankCine .nxr-msg {
+  margin-top: 8px;
+  font-family: Rajdhani, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #e2e8f0;
+  min-height: 22px;
+}
+#nxRankCine .nxr-btn {
+  margin-top: 22px;
+  padding: 10px 30px;
+  border-radius: 6px;
+  border: 1.5px solid var(--rc);
+  background: rgba(12, 8, 28, 0.86);
+  color: #fff;
+  font-family: Orbitron, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--rc) 50%, transparent);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+#nxRankCine.ready .nxr-btn { opacity: 1; pointer-events: auto; }
+
+/* ---------- 5. OVERHAULED DOMAIN, ULT & BOSS INTRO ---------- */
+#nxDomCine, #nxUltCine, #nxBossCine {
+  position: fixed;
+  inset: 0;
+  z-index: 9725;
+  background: #020108;
+  overflow: hidden;
+  font-family: Orbitron, Rajdhani, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: nxFadeIn 0.16s ease-out forwards;
+}
+#nxDomCine.out, #nxUltCine.out, #nxBossCine.out { animation: nxFadeOut 0.26s ease-in forwards; }
+#nxDomCine canvas, #nxUltCine canvas, #nxBossCine canvas.nxb-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#nxDomCine .nxd-txt, #nxUltCine .nxu-txt {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 0 6vw;
+}
+#nxDomCine .nxd-txt small, #nxUltCine .nxu-txt small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.48em;
+  color: var(--c1);
+  text-shadow: 0 0 14px var(--c1);
+}
+#nxDomCine .nxd-txt b, #nxUltCine .nxu-txt b {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(28px, 8.6vw, 68px);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 24px var(--c1), 0 0 64px var(--c2), 4px 4px 0 #000;
+  animation: nxSlashTitle 0.28s cubic-bezier(0.18, 1.4, 0.3, 1) forwards;
+}
+#nxBossCine .nxb-slash {
+  position: absolute;
+  inset: -12% -18%;
+  background: linear-gradient(112deg, transparent 34%, color-mix(in srgb, var(--bc) 58%, transparent) 34.4% 62%, transparent 62.4%);
+  transform: translateX(-110%);
+  animation: nxBossSweep 0.38s 0.06s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+#nxBossCine .nxb-rig {
+  position: absolute;
+  right: -4%;
+  bottom: 8%;
+  width: min(86vw, 460px);
+  height: min(62vh, 500px);
+  filter: drop-shadow(0 0 28px var(--bc));
+  animation: nxCharDash 0.36s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  z-index: 3;
+}
+#nxBossCine .nxb-rig canvas { width: 100%; height: 100%; }
+#nxBossCine .nxb-txt {
+  position: absolute;
+  left: 6vw;
+  right: 6vw;
+  bottom: 12vh;
+  z-index: 5;
+}
+#nxBossCine .nxb-txt small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.36em;
+  color: var(--bc);
+  text-shadow: 0 0 12px var(--bc);
+}
+#nxBossCine .nxb-txt b {
+  display: block;
+  margin: 4px 0;
+  font-size: clamp(24px, 7.6vw, 52px);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 22px var(--bc), 4px 4px 0 #000;
+  animation: nxSlashTitle 0.28s 0.2s cubic-bezier(0.16, 1.35, 0.3, 1) both;
+}
+#nxBossCine .nxb-txt em {
+  font-family: Rajdhani, sans-serif;
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #dce8ff;
+}
+
+/* ---------- 5B. PANGGIL KELAM / SQUAD SERBU CINEMATIC (#nxSquadCine) ---------- */
+#nxSquadCine {
+  position: fixed;
+  inset: 0;
+  z-index: 9738;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 62%, rgba(122, 56, 255, 0.36), rgba(4, 2, 14, 0.84) 72%);
+  font-family: Orbitron, Rajdhani, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: nxFadeIn 0.14s ease-out forwards;
+}
+#nxSquadCine.out { animation: nxFadeOut 0.24s ease-in forwards; }
+#nxSquadCine canvas.nxq-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#nxSquadCine .nxq-rigs {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 24px);
+  width: min(94vw, 680px);
+  height: min(46vh, 330px);
+  margin-top: 8vh;
+}
+#nxSquadCine .nxq-slot {
+  flex: 1;
+  max-width: 220px;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(38px) scale(0.88);
+  filter: drop-shadow(0 0 22px var(--sc, #9d5bff)) contrast(1.1);
+  animation: nxSquadRise 0.32s cubic-bezier(0.16, 1.35, 0.32, 1) forwards;
+}
+#nxSquadCine .nxq-slot:nth-child(2) { height: 112%; animation-delay: 0.08s; }
+#nxSquadCine .nxq-slot:nth-child(3) { animation-delay: 0.16s; }
+#nxSquadCine .nxq-slot canvas { width: 100%; height: 100%; display: block; }
+#nxSquadCine .nxq-txt {
+  position: absolute;
+  top: 46%;
+  left: 5vw;
+  right: 5vw;
+  transform: translateY(-50%);
+  z-index: 5;
+  text-align: center;
+}
+#nxSquadCine .nxq-txt small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.44em;
+  color: #7ef0ff;
+  text-shadow: 0 0 12px #9d5bff;
+}
+#nxSquadCine .nxq-txt b {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(26px, 8vw, 64px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-shadow: 0 0 26px #9d5bff, 0 0 64px #38bdf8, 4px 4px 0 #000;
+  animation: nxSlashTitle 0.24s 0.06s cubic-bezier(0.18, 1.4, 0.32, 1) both;
+}
+#nxSquadCine .nxq-txt em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-family: Rajdhani, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #e2d4ff;
+  text-transform: uppercase;
+}
+@keyframes nxSquadRise {
+  0% { opacity: 0; transform: translateY(48px) scale(0.82); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- 6. KEYFRAMES ---------- */
+@keyframes nxFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nxFadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes nxBandIn {
+  from { transform: translateY(-50%) skewY(var(--nx-skew, -6deg)) scaleY(0); opacity: 0; }
+  to { transform: translateY(-50%) skewY(var(--nx-skew, -6deg)) scaleY(1); opacity: 1; }
+}
+@keyframes nxScanX {
+  from { transform: translateX(0); }
+  to { transform: translateX(18px); }
+}
+@keyframes nxPopSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes nxSlashTitle {
+  0% { opacity: 0; transform: scale(1.9) translateX(-20px); filter: blur(4px); }
+  65% { opacity: 1; transform: scale(0.97) translateX(2px); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) translateX(0); }
+}
+@keyframes nxCharDash {
+  from { opacity: 0; transform: translateX(72px) scale(1.06); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes nxBossSweep {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(0); }
+}
+@keyframes nxRankPop {
+  0% { opacity: 0; transform: scale(2.6) rotate(-6deg); filter: brightness(3); }
+  60% { opacity: 1; transform: scale(0.94) rotate(1deg); filter: brightness(1.5); }
+  100% { opacity: 1; transform: scale(1) rotate(0); filter: brightness(1); }
+}
+@keyframes nxJitter {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, -2px); }
+}
+
+/* === id="noctis-v516-style" === */
+#btAuraV517 {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 3;
+  }
+  #btCam #btF, #btCam #btP, #btCam #btSh, #btCam #btPet { z-index: 4; }
+  #btCam #btP, #btCam #btF, #btCam #btSh, #btCam #btPet, #btCam .bch {
+    background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important;
+  }
+  #btCam #btFx { z-index: 6; }
+  #btFxV516 {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 8;
+  }
+  #btCam #btNums { z-index: 10; }
+  #btCutV516 {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 96; display: none;
+  }
+  #btCutV516.on { display: block; }
+  #btSkipCutV516 {
+    position: fixed; top: 18px; right: 18px; z-index: 98;
+    padding: 8px 14px; border-radius: 6px;
+    background: rgba(8, 10, 18, 0.88); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font: 700 11px/1 "Orbitron", system-ui, sans-serif;
+    letter-spacing: 0.14em; cursor: pointer; display: none;
+    backdrop-filter: blur(8px);
+  }
+  #btSkipCutV516.show { display: inline-flex; align-items: center; gap: 6px; }
+  #btSkipCutV516:hover { border-color: #ffcc33; color: #fde68a; }
+  #btPhaseBanV516 {
+    position: fixed; left: 50%; top: 20%; transform: translate(-50%, -14px) scale(0.92);
+    z-index: 88; pointer-events: none; text-align: center; opacity: 0;
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 10px 28px; border-radius: 8px;
+    background: linear-gradient(90deg, rgba(6,8,16,0), rgba(6,8,16,0.9) 18%, rgba(6,8,16,0.9) 82%, rgba(6,8,16,0));
+    border-top: 2px solid var(--v516-col, #ff3355);
+    border-bottom: 2px solid var(--v516-col, #ff3355);
+  }
+  #btPhaseBanV516.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  #btPhaseBanV516 .pvk { font: 700 10px/1.2 "Orbitron", monospace; letter-spacing: 0.26em; color: var(--v516-col, #ff3355); }
+  #btPhaseBanV516 .pvt { font: 900 22px/1.15 "Orbitron", sans-serif; letter-spacing: 0.1em; color: #fff; text-shadow: 0 0 18px var(--v516-col, #ff3355); margin-top: 2px; }
+  #btPhaseBanV516 .pvs { font: 600 11px/1.3 system-ui, sans-serif; letter-spacing: 0.08em; color: #cbd5e1; margin-top: 2px; }
+  #v516Badge {
+    display: inline-flex; align-items: center; margin-left: 8px; padding: 2px 7px;
+    border-radius: 4px; font: 800 9.5px/1.2 "Orbitron", monospace; letter-spacing: 0.1em;
+    color: #fff; background: rgba(255, 51, 85, 0.24);
+    border: 1px solid var(--v516-bcol, #ff3355);
+    text-shadow: 0 0 8px var(--v516-bcol, #ff3355);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .v519StRow {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;
+    pointer-events: none; min-height: 18px; align-items: center;
+  }
+  .v519StChip {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 1.5px 6px 1.5px 4px; border-radius: 999px;
+    font: 800 9px/1.15 "Orbitron", monospace; letter-spacing: 0.06em;
+    color: #f8fafc; background: rgba(7, 9, 18, 0.86);
+    border: 1px solid var(--st-col, #38bdf8);
+    box-shadow: 0 0 8px var(--st-glow, rgba(56,189,248,0.45));
+    white-space: nowrap;
+    animation: v519Pulse 1.35s ease-in-out infinite;
+  }
+  .v519StChip svg { width: 10px; height: 10px; flex-shrink: 0; stroke: var(--st-col, #38bdf8); fill: var(--st-col, #38bdf8); }
+  @keyframes v519Pulse {
+    0%, 100% { opacity: 0.92; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-1px); }
+  }

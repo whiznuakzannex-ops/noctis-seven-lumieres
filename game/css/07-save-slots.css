@@ -1,0 +1,111 @@
+/* NOCTIS v5.20 — Save Slots & Auto Save UI Styles */
+.svPanel {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(7, 11, 24, 0.86);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+}
+.svTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.svTopMeta {
+  font: 600 11px/1.3 "Rajdhani", sans-serif;
+  color: #9fb3c8;
+  letter-spacing: 0.04em;
+}
+.svGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+.svCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(12, 18, 36, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.svCard.auto {
+  grid-column: 1 / -1;
+  border-color: rgba(56, 189, 248, 0.45);
+  background: linear-gradient(135deg, rgba(14, 30, 58, 0.92), rgba(18, 12, 38, 0.92));
+}
+.svCard.filled {
+  border-color: rgba(180, 107, 255, 0.38);
+}
+.svHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.svTitle {
+  font: 700 11px/1.2 "Orbitron", monospace;
+  letter-spacing: 0.1em;
+  color: #e2e8f0;
+}
+.svCard.auto .svTitle {
+  color: #7dd3fc;
+}
+.svTime {
+  font: 600 10.5px/1 "Share Tech Mono", monospace;
+  color: #94a3b8;
+}
+.svInfo {
+  font: 600 12.5px/1.35 "Rajdhani", sans-serif;
+  color: #cbd5e1;
+}
+.svInfo b {
+  color: #f8fafc;
+}
+.svEmpty {
+  font: 600 12px/1.3 "Rajdhani", sans-serif;
+  color: #64748b;
+  font-style: italic;
+}
+.svBtns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.svBtns .btn {
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+  flex: 1 1 auto;
+  min-width: 64px;
+}
+.svDlPanel {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(7, 11, 24, 0.86);
+  border: 1px solid rgba(180, 107, 255, 0.28);
+}
+.svDlDesc {
+  font: 600 12px/1.4 "Rajdhani", sans-serif;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+.svDlBtns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.svDlBtns a.btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 180px;
+  text-align: center;
+  padding: 8px 12px !important;
+}

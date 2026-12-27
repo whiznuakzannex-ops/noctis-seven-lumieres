@@ -1,0 +1,682 @@
+
+/* === id="noctis-battle-layout-fix" === */
+/* === Perbaikan layout battle portrait & landscape (aman untuk custom tombol .btcust) === */
+#bt:not(.btcust) #btTop{
+  top:calc(env(safe-area-inset-top) + 8px)!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(94vw,560px)!important;
+  z-index:5!important;
+}
+#bt:not(.btcust) #btOpt{
+  top:calc(env(safe-area-inset-top) + 56px)!important;
+  left:calc(env(safe-area-inset-left) + 8px)!important;
+  right:auto!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  gap:4px!important;
+  max-width:calc(100vw - 16px)!important;
+  z-index:6!important;
+}
+#bt:not(.btcust) #btOpt button{
+  padding:5px 7px!important;
+  font-size:9px!important;
+  line-height:1.1!important;
+}
+#bt:not(.btcust) #btSq{
+  top:calc(env(safe-area-inset-top) + 92px)!important;
+  left:calc(env(safe-area-inset-left) + 8px)!important;
+  right:auto!important;
+  transform:scale(.8)!important;
+  transform-origin:top left!important;
+  z-index:4!important;
+}
+#bt:not(.btcust) #btCombo{
+  top:calc(env(safe-area-inset-top) + 92px)!important;
+  right:calc(env(safe-area-inset-right) + 10px)!important;
+  left:auto!important;
+  z-index:4!important;
+}
+#bt:not(.btcust) #btSys{
+  top:calc(env(safe-area-inset-top) + 146px)!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  max-width:92vw!important;
+  font-size:11px!important;
+  z-index:5!important;
+}
+#bt:not(.btcust) #btCut.sm{
+  top:calc(env(safe-area-inset-top) + 174px)!important;
+}
+#bt:not(.btcust) #btHud{
+  top:auto!important;
+  bottom:calc(env(safe-area-inset-bottom) + 68px)!important;
+  left:calc(env(safe-area-inset-left) + 8px)!important;
+  right:auto!important;
+  width:clamp(148px,46vw,230px)!important;
+  z-index:5!important;
+}
+#bt:not(.btcust) #m6face{
+  width:48px!important;
+  height:48px!important;
+  left:0!important;
+  bottom:calc(100% + 4px)!important;
+  margin-bottom:0!important;
+  transform:none!important;
+}
+#bt:not(.btcust) #btSk{
+  top:auto!important;
+  bottom:calc(env(safe-area-inset-bottom) + 12px)!important;
+  left:calc(env(safe-area-inset-left) + 8px)!important;
+  right:auto!important;
+  gap:5px!important;
+  z-index:6!important;
+}
+#bt:not(.btcust) .bsk{
+  width:46px!important;
+  height:46px!important;
+}
+#bt:not(.btcust) #btCtl{
+  top:auto!important;
+  bottom:calc(env(safe-area-inset-bottom) + 0px)!important;
+  right:calc(env(safe-area-inset-right) + 0px)!important;
+  left:auto!important;
+  transform:scale(calc(var(--bs,1) * .94))!important;
+  transform-origin:bottom right!important;
+  z-index:6!important;
+}
+#bt:not(.btcust) #btCg{
+  top:auto!important;
+  bottom:calc(env(safe-area-inset-bottom) + 196px)!important;
+  right:calc(env(safe-area-inset-right) + 8px)!important;
+  left:auto!important;
+  transform:scale(.86)!important;
+  transform-origin:bottom right!important;
+  z-index:5!important;
+}
+#bt:not(.btcust) #plogP{
+  top:calc(env(safe-area-inset-top) + 190px)!important;
+  right:calc(env(safe-area-inset-right) + 6px)!important;
+  left:auto!important;
+  width:152px!important;
+  max-height:30vh!important;
+}
+
+/* Portrait sempit (<=420px) */
+@media (max-width:420px){
+  #bt:not(.btcust) .bsk{
+    width:40px!important;
+    height:40px!important;
+  }
+  #bt:not(.btcust) #btSk{
+    gap:4px!important;
+    bottom:calc(env(safe-area-inset-bottom) + 10px)!important;
+  }
+  #bt:not(.btcust) #btHud{
+    bottom:calc(env(safe-area-inset-bottom) + 58px)!important;
+    width:clamp(140px,45vw,190px)!important;
+  }
+  #bt:not(.btcust) #m6face{
+    width:42px!important;
+    height:42px!important;
+  }
+  #bt:not(.btcust) #btCtl{
+    transform:scale(calc(var(--bs,1) * .82))!important;
+  }
+  #bt:not(.btcust) #btCg{
+    bottom:calc(env(safe-area-inset-bottom) + 174px)!important;
+    transform:scale(.78)!important;
+  }
+}
+
+/* Mode kidal (portrait) */
+body.lefty #bt:not(.btcust) #btCtl{
+  right:auto!important;
+  left:calc(env(safe-area-inset-left) + 0px)!important;
+  transform-origin:bottom left!important;
+}
+body.lefty #bt:not(.btcust) #btHud,
+body.lefty #bt:not(.btcust) #btSk{
+  left:auto!important;
+  right:calc(env(safe-area-inset-right) + 8px)!important;
+}
+body.lefty #bt:not(.btcust) #btCg{
+  right:auto!important;
+  left:calc(env(safe-area-inset-left) + 8px)!important;
+  transform-origin:bottom left!important;
+}
+
+/* Landscape pendek (HP miring) — zoom out lega & sejajar rapi */
+@media (orientation:landscape) and (max-height:560px){
+  #bt:not(.btcust) #btHelp{display:none!important}
+  #bt:not(.btcust) #btTop{
+    top:calc(env(safe-area-inset-top) + 4px)!important;
+    left:50%!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+    width:min(34vw,300px)!important;
+  }
+  #bt:not(.btcust) #btTop .bfName{font-size:10px!important}
+  #bt:not(.btcust) #btTop .bfBar{height:9px!important;margin-top:2px!important}
+  #bt:not(.btcust) #btOpt{
+    top:calc(env(safe-area-inset-top) + 4px)!important;
+    left:calc(env(safe-area-inset-left) + 8px)!important;
+    right:auto!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    max-width:30vw!important;
+    gap:3px!important;
+  }
+  #bt:not(.btcust) #btOpt button{
+    padding:3px 6px!important;
+    font-size:7.5px!important;
+  }
+  #bt:not(.btcust) #btSq{
+    top:calc(env(safe-area-inset-top) + 38px)!important;
+    left:calc(env(safe-area-inset-left) + 8px)!important;
+    right:auto!important;
+    transform:scale(.58)!important;
+    transform-origin:top left!important;
+  }
+  #bt:not(.btcust) #btCombo{
+    top:calc(env(safe-area-inset-top) + 4px)!important;
+    right:calc(env(safe-area-inset-right) + 8px)!important;
+    left:auto!important;
+    transform:scale(.64)!important;
+    transform-origin:top right!important;
+  }
+  #bt:not(.btcust) #btSys{
+    top:calc(env(safe-area-inset-top) + 44px)!important;
+    left:50%!important;
+    transform:translateX(-50%)!important;
+    max-width:36vw!important;
+    font-size:9.5px!important;
+  }
+  #bt:not(.btcust) #btCut.sm{
+    top:calc(env(safe-area-inset-top) + 68px)!important;
+    left:calc(env(safe-area-inset-left) + 8px)!important;
+    width:min(38vw,230px)!important;
+  }
+  #bt:not(.btcust) #btHud{
+    top:auto!important;
+    bottom:calc(env(safe-area-inset-bottom) + 48px)!important;
+    left:calc(env(safe-area-inset-left) + 8px)!important;
+    right:auto!important;
+    width:clamp(132px,21vw,180px)!important;
+  }
+  #bt:not(.btcust) #m6face{
+    width:30px!important;
+    height:30px!important;
+    left:0!important;
+    bottom:calc(100% + 2px)!important;
+  }
+  #bt:not(.btcust) #btHud .pr{margin-top:2px!important;font-size:8px!important}
+  #bt:not(.btcust) #btHud .pb{height:5px!important}
+  #bt:not(.btcust) #btSk{
+    top:auto!important;
+    bottom:calc(env(safe-area-inset-bottom) + 6px)!important;
+    left:calc(env(safe-area-inset-left) + 8px)!important;
+    right:auto!important;
+    gap:4px!important;
+  }
+  #bt:not(.btcust) .bsk{
+    width:38px!important;
+    height:38px!important;
+  }
+  #bt:not(.btcust) #btCtl{
+    top:auto!important;
+    bottom:calc(env(safe-area-inset-bottom) + 2px)!important;
+    right:calc(env(safe-area-inset-right) + 4px)!important;
+    left:auto!important;
+    transform:scale(calc(var(--bs,1) * .66))!important;
+    transform-origin:bottom right!important;
+  }
+  #bt:not(.btcust) #btCg{
+    top:calc(env(safe-area-inset-top) + 42px)!important;
+    bottom:auto!important;
+    right:calc(env(safe-area-inset-right) + 8px)!important;
+    left:auto!important;
+    transform:scale(.58)!important;
+    transform-origin:top right!important;
+  }
+  #bt:not(.btcust) #plogP{
+    display:none!important;
+  }
+  body.lefty #bt:not(.btcust) #btOpt{
+    left:auto!important;
+    right:calc(env(safe-area-inset-right) + 8px)!important;
+    justify-content:flex-end!important;
+  }
+  body.lefty #bt:not(.btcust) #btCombo{
+    right:auto!important;
+    left:calc(env(safe-area-inset-left) + 8px)!important;
+    transform-origin:top left!important;
+  }
+  body.lefty #bt:not(.btcust) #btCtl{
+    right:auto!important;
+    left:calc(env(safe-area-inset-left) + 4px)!important;
+    transform-origin:bottom left!important;
+  }
+  body.lefty #bt:not(.btcust) #btHud,
+  body.lefty #bt:not(.btcust) #btSk{
+    left:auto!important;
+    right:calc(env(safe-area-inset-right) + 8px)!important;
+  }
+  body.lefty #bt:not(.btcust) #btCg{
+    right:auto!important;
+    left:calc(env(safe-area-inset-left) + 8px)!important;
+    transform-origin:top left!important;
+  }
+}
+
+@media (orientation:landscape) and (max-height:560px) and (min-width:740px){
+  #bt:not(.btcust) #btCtl{
+    transform:scale(calc(var(--bs,1) * .72))!important;
+  }
+  #bt:not(.btcust) .bsk{
+    width:40px!important;
+    height:40px!important;
+  }
+  #bt:not(.btcust) #btHud{
+    bottom:calc(env(safe-area-inset-bottom) + 52px)!important;
+  }
+}
+
+/* Rapikan jarak Arsip Komik tepat di bawah Galeri Cine */
+#comicFold{margin-top:8px}
+#comicFold .comicFoldBody{padding:10px;border:1px solid #ffffff14;border-top:0;background:rgba(4,10,22,.45)}
+#comicFold .comicFoldBody p.muted{margin:0 0 6px}
+
+/* === id="noctis-fast-transitions" === */
+/* Percepat transisi layar, tab, dialog, dan panel tanpa menghilangkan animasi */
+.win.opening{animation-duration:.22s!important}
+.stag>*{animation-duration:.18s!important}
+.stag>*:nth-child(2){animation-delay:.02s!important}
+.stag>*:nth-child(3){animation-delay:.04s!important}
+.stag>*:nth-child(4){animation-delay:.06s!important}
+.stag>*:nth-child(5){animation-delay:.08s!important}
+.stag>*:nth-child(n+6){animation-delay:.09s!important}
+#bt.on{animation-duration:.2s!important}
+#dlg.on,#syn,#ult,#stk{animation-duration:.18s!important}
+#tSet.on,.scat.on{animation-duration:.14s!important}
+#tScr{transition-duration:.22s!important}
+#gov{transition-duration:.26s!important}
+#plogP{display:none!important}
+
+/* === id="noctis-v59-upgrades" === */
+/* === 1. Mode Transisi Instan (aktif di Pengaturan Awal & Pengaturan Game) === */
+body.instant-ui,
+body.instant-ui *,
+body.instant-ui *::before,
+body.instant-ui *::after{
+  transition-duration:.001ms!important;
+  animation-duration:.001ms!important;
+  animation-delay:0ms!important;
+  scroll-behavior:auto!important;
+}
+
+/* === 2. Perbedaan Grafik Nyata (Low / Med / High / Ultra) === */
+body.gfx-low #bg{opacity:.22!important;filter:none!important}
+body.gfx-low #tScr::before{display:none!important}
+body.gfx-low #btCam{filter:none!important}
+body.gfx-low .win,body.gfx-low .item,body.gfx-low .btn{box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+body.gfx-med #bg{opacity:.95!important}
+body.gfx-med .win{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);box-shadow:0 0 18px var(--cglow,rgba(63,182,255,.55)),inset 0 0 40px var(--cdim,rgba(63,182,255,.14))}
+body.gfx-med .vignette{opacity:1!important}
+
+body.gfx-high #bg{opacity:.96!important}
+body.gfx-high .win{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 0 22px var(--cglow,rgba(63,182,255,.55)),inset 0 0 42px var(--cdim,rgba(63,182,255,.16))}
+
+body.gfx-ultra #bg{opacity:1!important}
+body.gfx-ultra .grid-floor{opacity:.48!important}
+body.gfx-ultra .vignette{background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.76) 100%),radial-gradient(ellipse at 50% 108%,var(--cdim,rgba(63,182,255,.32)),transparent 56%)!important}
+body.gfx-ultra::after{content:"";position:fixed;inset:-20%;z-index:1;pointer-events:none;opacity:.26;will-change:transform;
+  background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,var(--cdim,rgba(63,182,255,.24)) 60deg,transparent 140deg,var(--cdim,rgba(63,182,255,.2)) 220deg,transparent 300deg);
+  animation:ultraAurora 26s linear infinite}
+@keyframes ultraAurora{from{transform:rotate(0deg) scale(1.05)}to{transform:rotate(360deg) scale(1.05)}}
+body.gfx-ultra #btBg,body.gfx-ultra #btFx{filter:saturate(1.22) contrast(1.08) brightness(1.06)}
+body.gfx-ultra .win{backdrop-filter:blur(14px) saturate(1.32);-webkit-backdrop-filter:blur(14px) saturate(1.32);border-color:var(--c2,var(--c,#3fb6ff))!important;box-shadow:0 0 26px var(--cglow,rgba(63,182,255,.55)),0 0 58px var(--cdim,rgba(63,182,255,.22)),inset 0 0 48px var(--cdim,rgba(63,182,255,.16))}
+body.gfx-ultra .win::before{height:90px;background:linear-gradient(transparent,var(--cdim,rgba(63,182,255,.26)),transparent)}
+body.gfx-ultra .win .cn{filter:drop-shadow(0 0 6px var(--c,#3fb6ff)) drop-shadow(0 0 14px var(--c2,#7fd4ff))}
+body.gfx-ultra .wt span{text-shadow:0 0 10px var(--c,#3fb6ff),0 0 24px var(--cglow,rgba(63,182,255,.72));box-shadow:0 0 14px var(--cdim,rgba(63,182,255,.32))}
+body.gfx-ultra header .logo{text-shadow:0 0 12px var(--c,#3fb6ff),0 0 30px var(--c,#3fb6ff),0 0 56px var(--cglow,rgba(63,182,255,.6))}
+body.gfx-ultra nav button.act{box-shadow:0 0 18px var(--cglow,rgba(63,182,255,.6)),inset 0 0 14px var(--cdim,rgba(63,182,255,.3));text-shadow:0 0 10px var(--c,#3fb6ff)}
+body.gfx-ultra .btn{box-shadow:0 0 14px var(--cdim,rgba(63,182,255,.32)),inset 0 0 12px rgba(255,255,255,.04)}
+body.gfx-ultra .bar>b{box-shadow:0 0 14px currentColor}
+body.gfx-ultra #btTop .bfBar,body.gfx-ultra .pb{box-shadow:0 0 16px var(--cglow,rgba(63,182,255,.55))}
+body.gfx-ultra #btCombo #bcN{text-shadow:0 0 20px var(--c,#4fc3ff),0 0 42px var(--cglow,rgba(63,182,255,.7)),4px 4px 0 #0a2a5a}
+body.gfx-ultra .gate,body.gfx-ultra .g2{box-shadow:0 0 18px var(--cdim,rgba(63,182,255,.25)),inset 0 0 28px var(--cdim,rgba(63,182,255,.12))}
+
+/* === 2B. Sistem Font Permanen (Orbitron / Cyber / Monarch / Taktis / Neon / Modern) === */
+html,body,button,input,select,textarea,#tSet,#tScr,#bt,#cmkOv{font-family:var(--font-ui)!important}
+.orb,header .logo,nav button,.wt span,.sub,.foot,#tSet h2,#tScr .tsL,#tScr .tsS,#btBig,#btCombo #bcN,#btCombo span,#bcR,.bn,.arise-fx h1,#pro .chTop,#lvup h1,#dangerAl .box b,#dangerAl .box small,.m6rk,.m6rl b.big,#m6cine .l,#m6cine .t,.m6av,.sqc b,.sqc .sqn,.sqp i,.cg,#pen .pnL p.h,#pen .pnL p.q,.dbkF b,.dbkB b,.nbi b,#cmx .bb.sys,#pro .puS b,#pro .pnW li b,#myth{font-family:var(--font-disp)!important}
+#introTxt.boot{font-family:ui-monospace,"Share Tech Mono",Menlo,monospace!important}
+#tSet .th{max-width:none;gap:9px}
+#tSet .th button{width:28px;height:28px;border:2px solid rgba(255,255,255,.16)}
+#tSet .th button.on{border-color:#fff;transform:scale(1.14);box-shadow:0 0 0 2px rgba(255,255,255,.28),0 0 14px var(--c)!important}
+#tSet .font-seg button{flex:1 1 calc(33.33% - 6px);text-align:center}
+
+/* === 3. Transisi Landscape <-> Portrait Halus & Cepat === */
+#oriVeil{
+  position:fixed;inset:0;z-index:9990;pointer-events:none;
+  background:#02040a;opacity:0;transition:opacity .12s ease-out;
+}
+#oriVeil.go{opacity:.52}
+#bt:not(.btcust) #btTop,
+#bt:not(.btcust) #btOpt,
+#bt:not(.btcust) #btSq,
+#bt:not(.btcust) #btCombo,
+#bt:not(.btcust) #btSys,
+#bt:not(.btcust) #btHud,
+#bt:not(.btcust) #btSk,
+#bt:not(.btcust) #btCtl,
+#bt:not(.btcust) #btCg{
+  transition:transform .16s ease-out,bottom .16s ease-out,top .16s ease-out,left .16s ease-out,right .16s ease-out;
+}
+
+/* === 4. Zoom Out Halus untuk UI Non-Battle di Mode Landscape Pendek === */
+@media (orientation:landscape) and (max-height:560px){
+  #app{font-size:13.5px}
+  #main{padding:6px 10px 14px!important}
+  #nav{gap:4px!important;padding:4px 8px!important}
+  #nav button{padding:5px 9px!important;font-size:10.5px!important}
+  .win{padding:10px 12px!important;margin-bottom:8px!important}
+  .win .wt{margin-bottom:6px!important}
+  .win .wt span{font-size:12px!important}
+  .shopwrap .items,.grid.items{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))!important;gap:6px!important}
+  .item{padding:7px!important}
+  .setrow{padding:6px 0!important;margin:2px 0!important}
+  #tSet{padding:10px 14px 20px!important}
+  #tSet .tsw{max-width:680px!important}
+  #tScr .tsW{transform:scale(.88);transform-origin:top center}
+}
+
+/* === id="mcRemodelStyle" === */
+/* Keep in-game scenes unobstructed above HUD */
+  #evoCine.on { z-index: 9660 !important; }
+  #m6cine { z-index: 9670 !important; }
+  #mdomFx { z-index: 9680 !important; }
+  .bint { z-index: 9685 !important; }
+  #ah { z-index: 9690 !important; }
+  .dbkF { z-index: 9695 !important; }
+  .ofm { z-index: 9655 !important; }
+  /* Side-by-Side Foldable Avatar Customizer */
+  .av2-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .av2-top {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.94fr) minmax(0, 1.32fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .av2-top .avst {
+    position: sticky;
+    top: 8px;
+    height: 368px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .av2-top .avp {
+    height: 312px;
+    width: 312px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.18s ease;
+  }
+  .av2-top .avp.has-pet {
+    left: 56%;
+  }
+  .av2-top .avpet {
+    position: absolute;
+    left: 6px;
+    bottom: 8px;
+    width: 64px;
+    height: 58px;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.96;
+  }
+  .av2-top .avpet.fly {
+    left: 8px;
+    top: 52px;
+    bottom: auto;
+    width: 68px;
+    height: 58px;
+  }
+  .av2-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .av2-pslot {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid rgba(110, 160, 255, 0.24);
+    border-radius: 6px;
+    background: rgba(8, 14, 30, 0.85);
+    overflow: hidden;
+  }
+  .av2-pslot.filled {
+    border-color: rgba(255, 210, 74, 0.44);
+  }
+  .av2-pslot button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #d8e5f8;
+    font: 600 9.5px sans-serif;
+    cursor: pointer;
+    padding: 4px 5px;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .av2-pslot button:hover { background: rgba(159, 228, 255, 0.14); color: #fff; }
+  .av2-pslot .av2-pload {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .av2-pslot.filled .av2-pload { color: #ffe7a3; }
+  .av2-pslot .av2-psave {
+    border-left: 1px solid rgba(255, 255, 255, 0.10);
+    color: #8ab4e8;
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+  .av2-pslot .av2-psave:hover { background: rgba(255, 210, 74, 0.20); color: #ffd24a; }
+  .av2-side {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .av2-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 5px 8px;
+    border: 1px solid rgba(63, 182, 255, 0.25);
+    border-radius: 8px;
+    background: linear-gradient(90deg, rgba(10, 16, 34, 0.85), rgba(18, 12, 34, 0.82));
+  }
+  .av2-bar b {
+    font: 800 10.5px Orbitron, sans-serif;
+    letter-spacing: 0.08em;
+    color: #9fe4ff;
+  }
+  .av2-bar .av2-acts {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .av2-acc {
+    border: 1px solid rgba(110, 160, 255, 0.22);
+    border-radius: 8px;
+    background: rgba(6, 10, 22, 0.82);
+    overflow: hidden;
+  }
+  .av2-acc[open] {
+    border-color: rgba(255, 210, 74, 0.48);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  .av2-acc > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 9px;
+    font: 700 10.5px Orbitron, sans-serif;
+    letter-spacing: 0.06em;
+    color: #dfeaff;
+    user-select: none;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .av2-acc > summary::-webkit-details-marker { display: none; }
+  .av2-acc > summary:hover { background: rgba(255, 210, 74, 0.08); }
+  .av2-acc > summary em {
+    font-style: normal;
+    font: 600 9.5px sans-serif;
+    color: #ffd966;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+  }
+  .av2-acc > summary .av2-car {
+    color: #7d93b0;
+    font-size: 9px;
+    margin-left: 4px;
+    transition: transform 0.16s ease;
+  }
+  .av2-acc[open] > summary .av2-car { transform: rotate(90deg); color: #ffd966; }
+  .av2-body {
+    padding: 7px 8px 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .av2-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .av2-chips button {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #d8e5f8;
+    border-radius: 6px;
+    padding: 5px 6px;
+    font: 600 10px sans-serif;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.12s ease;
+    line-height: 1.15;
+  }
+  .av2-chips button:hover { border-color: rgba(159, 228, 255, 0.55); color: #fff; }
+  .av2-chips button.on {
+    border-color: #ffd24a;
+    background: linear-gradient(135deg, rgba(255, 210, 74, 0.22), rgba(157, 91, 255, 0.22));
+    color: #fff3c4;
+    box-shadow: inset 0 0 10px rgba(255, 210, 74, 0.22);
+  }
+  .av2-grad {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .av2-grad button {
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 5px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #dce7fa;
+    font: 600 9.5px sans-serif;
+    text-align: left;
+    cursor: pointer;
+  }
+  .av2-grad button i {
+    display: block;
+    width: 100%;
+    height: 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .av2-grad button.on {
+    border-color: #ffd24a;
+    background: rgba(255, 210, 74, 0.15);
+    color: #fff3c4;
+  }
+  .av2-eye {
+    display: inline-flex;
+    width: 16px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .av2-eye i { flex: 1; display: block; }
+  .av2-subopt {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .av2-subopt .avopt {
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .av2-subopt .avopt:last-child { border-bottom: 0; }
+  .av2-evo-note {
+    font-size: 9.5px;
+    color: #9fb4c8;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: rgba(255, 210, 74, 0.06);
+    border: 1px dashed rgba(255, 210, 74, 0.26);
+    line-height: 1.3;
+  }
+  .av2-below {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .av2-below > details > .av2-body {
+    max-height: none;
+  }
+  @media (max-width: 640px) {
+    .av2-top {
+      grid-template-columns: minmax(148px, 0.86fr) minmax(0, 1.14fr);
+      gap: 7px;
+    }
+    .av2-top .avst { height: 292px; }
+    .av2-top .avp { height: 244px; width: 244px; }
+    .av2-top .avp.has-pet { left: 57%; }
+    .av2-top .avpet { width: 50px; height: 46px; left: 4px; bottom: 6px; }
+    .av2-top .avpet.fly { width: 52px; height: 46px; left: 5px; top: 44px; }
+    .av2-top .avinf b { font-size: 11px; }
+    .av2-top .avinf small { font-size: 9px; }
+    .av2-chips, .av2-grad { grid-template-columns: 1fr; }
+    .av2-presets { grid-template-columns: 1fr; }
+    .av2-acc > summary { padding: 6px 7px; font-size: 9.5px; }
+    .av2-acc > summary em { max-width: 62px; font-size: 8.5px; }
+  }

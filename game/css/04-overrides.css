@@ -1,0 +1,122 @@
+
+/* === id="css-4-overrides" === */
+/* === [CSS 4/4] OVERRIDES & MOBILE FIXES === */
+
+.greq{margin:6px 0 4px;padding:7px 9px;border-radius:8px;background:#0a0f1f;border:1px solid #ff4d6a44;display:grid;gap:3px;font-size:11px;line-height:1.35;color:#cbd5e1}
+.greq div.ok{color:#46f0a0;font-weight:700}
+
+/* === [CSS F2+F3] BAR 3-ZONA HP (BAB 2 & BAB 5) + 7 ECHO === */
+#zoneBar{position:fixed;left:10px;right:10px;bottom:calc(216px + env(safe-area-inset-bottom,0px));z-index:87;display:none;grid-template-columns:repeat(3,1fr);gap:6px}
+#zoneBar.on{display:grid}
+#zoneBar button{padding:7px 4px;font:800 10px Orbitron,sans-serif;letter-spacing:.08em;border-radius:8px;border:1.5px solid #3fb6ff88;background:#071124ee;color:#bae6fd}
+#zoneBar button.act{border-color:#46f0a0;background:#0a2c20ee;color:#bbf7d0;box-shadow:0 0 10px #46f0a055}
+#zoneBar button.warn{border-color:#ff4d6a;background:#3a0812ee;color:#fecdd3;animation:prH .6s infinite}
+#zoneBar button.off{opacity:.3;text-decoration:line-through;border-color:#475569;color:#64748b}
+.echoGrid{display:grid;gap:6px;margin-top:8px}
+
+/* === [CSS F1] KOMIK 40 PANEL, PELACAK 7 NYALA, ECHO & TOMBOL TARGET HP === */
+#cmkOv{position:fixed;inset:0;z-index:9600;background:#03050c;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));color:#eef4ff;font-family:Rajdhani,sans-serif;animation:cmkIn .22s ease}
+@keyframes cmkIn{from{opacity:0}to{opacity:1}}
+#cmkOv .chd{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #3fb6ff33;padding-bottom:8px}
+#cmkOv .chd b{font:800 12px Orbitron,sans-serif;letter-spacing:.14em;color:#7fd3ff}
+#cmkOv .chd span{font-size:12px;color:#8ea4c4}
+#cmkOv .cbar{height:3px;background:#10192d;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+#cmkOv .cbar i{display:block;height:100%;background:linear-gradient(90deg,#3fb6ff,#ffcc33);transition:width .25s ease}
+#cmkOv .ccard{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;border:1px solid #3fb6ff44;background:radial-gradient(ellipse at 50% 25%,rgba(34,76,140,.35),rgba(5,9,19,.95) 75%);border-radius:14px;padding:18px 16px;position:relative;overflow:hidden;min-height:240px}
+#cmkOv .csfx{position:absolute;right:14px;top:12px;font:900 14px Orbitron,sans-serif;letter-spacing:.14em;color:#ffcf5a;text-shadow:0 0 12px #ff8a2a;transform:rotate(-5deg)}
+#cmkOv .ccap{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#93c5fd;border-left:3px solid #3fb6ff;padding-left:8px}
+#cmkOv .cimg{font-size:13px;line-height:1.45;color:#cbd5e1;font-style:italic;background:#0006;padding:10px 12px;border-radius:8px;border:1px dashed #3fb6ff33}
+#cmkOv .cdlg{display:grid;gap:8px;margin-top:4px}
+#cmkOv .cline{background:#091124;border:1px solid #3fb6ff33;border-radius:10px;padding:10px 12px}
+#cmkOv .cline b{display:block;font:800 10px Orbitron,sans-serif;letter-spacing:.14em;color:#7fd3ff;margin-bottom:2px}
+#cmkOv .cline.vil{border-color:#ff4d6a55;background:#1a0810}
+#cmkOv .cline.vil b{color:#ff7a90}
+#cmkOv .cline.sys b{color:#ffcc33}
+#cmkOv .cline span{font-size:15px;line-height:1.38;color:#f8fafc}
+#cmkOv .cft{display:flex;gap:8px;margin-top:12px}
+#cmkOv .cft button{flex:1;min-height:44px}
+.flmBox{border:1px solid #ffcc3344;background:linear-gradient(160deg,#0c1428,#070b15);border-radius:12px;padding:12px;margin-bottom:12px}
+.flmBox .ft{display:flex;justify-content:space-between;align-items:center;font:800 11px Orbitron,sans-serif;letter-spacing:.12em;color:#ffcf5a;margin-bottom:8px}
+.flmRow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px}
+.flm{aspect-ratio:1;border-radius:10px;border:1px solid #334155;background:#0b1120;display:grid;place-items:center;font:800 12px Orbitron,sans-serif;color:#475569}
+.flm.lit{border-color:#ffcc33;background:radial-gradient(circle,#ffcc3344,#1e1406);color:#fff2a8;box-shadow:0 0 12px #ffae0066}
+.flmMeta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:#cbd5e1;margin-bottom:8px}
+.flmArch{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.flmArch button{font-size:10px;padding:5px 8px}
+.echoRow{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #ffcc3333;background:#120d1a;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px}
+#btnTargetObj{position:fixed;right:14px;bottom:calc(168px + env(safe-area-inset-bottom,0px));z-index:88;padding:8px 12px;font:800 11px Orbitron,sans-serif;letter-spacing:.08em;background:#1a1006ee;color:#ffd36a;border:1.5px solid #ffae33;border-radius:8px;box-shadow:0 0 14px #ff8a0055;display:none}
+#btnTargetObj.on{display:block}
+#btnTargetObj.boss{background:#0b1326ee;color:#7fd3ff;border-color:#3fb6ff;box-shadow:0 0 14px #3fb6ff44}
+#moralOv{position:fixed;inset:0;z-index:9650;background:rgba(2,4,10,.92);display:grid;place-items:center;padding:18px}
+#moralOv .mb{width:min(380px,94vw);border:1.5px solid #ffcc33;background:linear-gradient(160deg,#12182b,#070a14);border-radius:14px;padding:18px;text-align:center}
+#moralOv h3{font:900 15px Orbitron,sans-serif;color:#ffcf5a;letter-spacing:.12em;margin-bottom:8px}
+#moralOv p{font-size:13px;line-height:1.45;color:#dbe7ff;margin-bottom:14px}
+#moralOv .mbtns{display:grid;gap:8px}
+
+.gcard.rSS .f::before,.gcard.rSS\+ .f::before,.gcard.rSSS .f::before{animation-duration:3.4s!important;opacity:.85;
+ background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.08) 36%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.08) 64%,transparent 78%)!important;background-size:280% 100%!important}
+.gcard.rSS .f::after,.gcard.rSS\+ .f::after,.gcard.rSSS .f::after{content:'';position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 4px);animation:holoScan 5.5s linear infinite;mix-blend-mode:screen}
+.gcard.rSS.flip .f,.gcard.rSS\+.flip .f,.gcard.rSSS.flip .f{animation:holoFloat 5s ease-in-out infinite}
+@keyframes holoScan{from{background-position-y:0}to{background-position-y:64px}}
+@keyframes holoFloat{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.12) saturate(1.15)}}
+#intro .wt span{letter-spacing:.22em;animation:wtGlow 4s ease-in-out infinite}
+@keyframes wtGlow{0%,100%{opacity:.75}50%{opacity:1}}
+#intro:after{animation-duration:14s!important}
+
+#tScr{background:
+ radial-gradient(ellipse at 50% 118%,rgba(255,20,45,.35),transparent 58%),
+ radial-gradient(circle at 12% 18%,rgba(40,90,255,.12),transparent 42%),
+ radial-gradient(circle at 86% 78%,rgba(120,0,40,.22),transparent 46%),
+ linear-gradient(180deg,#02040a 0%,#050008 55%,#000 100%)}
+#tScr .tsW:before{content:'';position:absolute;left:50%;top:52%;width:min(86vw,420px);height:min(86vw,420px);transform:translate(-50%,-50%);
+ border-radius:50%;border:1px solid rgba(255,30,60,.16);box-shadow:0 0 80px rgba(255,20,50,.12),inset 0 0 60px rgba(60,120,255,.08);animation:tsRing 14s linear infinite;pointer-events:none}
+#tScr .tsW:after{content:'';position:absolute;left:50%;top:52%;width:min(58vw,280px);height:min(58vw,280px);transform:translate(-50%,-50%);
+ border-radius:50%;border:1px dashed rgba(255,30,60,.12);animation:tsRingR 22s linear infinite;pointer-events:none}
+@keyframes tsRing{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes tsRingR{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+
+#intro:before{opacity:.35!important}
+#intro:after{opacity:.4!important}
+#intro .win{backdrop-filter:blur(3px)}
+
+#btRes .rbtns #rNx{order:-1;flex:1 0 100%}
+#pzO{position:absolute;inset:0;z-index:200;background:rgba(0,0,8,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#bkB{position:sticky;top:0;z-index:20;margin:0 0 8px;background:#10142a}
+/* === [CSS F4+F5] Uji Formasi, Peta Berantai, Menara Fajar & Modal Ending === */
+.fmGrid{display:grid;gap:8px;margin-top:10px}
+.fmCard{border:1px solid rgba(127,211,255,.28);background:linear-gradient(135deg,#0c1428,#070a14);border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fmCard.done{border-color:rgba(70,240,160,.45);background:linear-gradient(135deg,#0a1d19,#070c12)}
+.fmCard b{display:block;font-size:13px;color:#fff}
+.fmCard small{display:block;font-size:11px;color:#9bb0cf;margin-top:2px;line-height:1.35}
+.fmMod{display:inline-block;margin-top:4px;font-size:9px;font-weight:800;letter-spacing:.08em;padding:2px 6px;border-radius:4px;background:rgba(255,204,51,.14);border:1px solid rgba(255,204,51,.4);color:#ffcf5a}
+.chainMap{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 10px;padding:8px 10px;border:1px solid rgba(127,211,255,.24);border-radius:10px;background:#080e1f}
+.chainMap .cmN{font-size:9px;font-weight:800;padding:3px 6px;border-radius:5px;border:1px solid rgba(148,163,184,.3);color:#94a3b8;background:rgba(15,23,42,.8)}
+.chainMap .cmN.ok{border-color:#46f0a0;color:#46f0a0;background:rgba(70,240,160,.1)}
+.chainMap .cmN.cur{border-color:#ffcc33;color:#ffcc33;background:rgba(255,204,51,.14)}
+.chainMap .cmArr{color:#475569;font-size:10px}
+.twArc{border:1px solid rgba(180,107,255,.4);background:linear-gradient(135deg,rgba(45,18,74,.6),rgba(8,13,26,.9));border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.twArc b{display:block;font-size:12px;color:#e0b8ff;letter-spacing:.08em}
+.twArc small{display:block;font-size:11px;color:#cbd5e1;margin-top:3px;line-height:1.4}
+.twQ{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.twQ button{font-size:10px;padding:5px 8px}
+.twRec{margin-top:12px;border:1px solid rgba(255,204,51,.28);border-radius:10px;padding:10px;background:#090d1b}
+.twRec h4{margin:0 0 6px;font-size:11px;letter-spacing:.1em;color:#ffcf5a}
+.twRec .trRow{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px dashed rgba(148,163,184,.16);color:#cbd5e1}
+.twRec .trRow:last-child{border-bottom:0}
+.twRec .trLore{opacity:.82}
+.rkRec{margin-top:12px;border:1px solid rgba(63,182,255,.28);border-radius:10px;padding:10px;background:#081022}
+.rkRec h4{margin:0 0 6px;font-size:11px;letter-spacing:.1em;color:#7fd3ff}
+.rkRec .rrG{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px}
+.rkRec .rrG div{background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.18);border-radius:6px;padding:6px 8px}
+.rkRec .rrG span{display:block;font-size:9px;color:#94a3b8;letter-spacing:.06em}
+.rkRec .rrG b{color:#fff;font-size:12px}
+#endOv{position:fixed;inset:0;z-index:9998;background:rgba(2,4,12,.92);display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(6px)}
+#endOv .ec{width:100%;max-width:410px;background:#0b1122;border:1px solid rgba(255,204,51,.55);border-radius:14px;padding:16px;text-align:center}
+#endOv h3{margin:0 0 6px;color:#ffcf5a;font-size:16px;letter-spacing:.08em}
+#endOv p{margin:0 0 12px;font-size:12px;color:#cbd5e1;line-height:1.45}
+#endOv .eb{display:grid;gap:8px}
+#endOv .eb button{text-align:left;padding:10px 12px;line-height:1.35}
+.cmkGrp{margin-top:8px}
+.cmkGrp>small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#7fd3ff;margin:6px 0 4px}
+.cmkGrp .flmArch{margin-top:2px!important}
